@@ -1121,7 +1121,9 @@ footer .beta-note { background: var(--purple-tint); border-top: 1px solid var(--
 }
 
 /* A largura e as margens das páginas vêm do design system (main.as-page), como no Room Allocation Check. */
-.stepper { position: sticky; top: 12px; max-width: none; margin: 0; padding: 14px 12px 12px; background: var(--surface); border: 1px solid var(--border); }
+.shell { box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 0 var(--space-8); display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; align-items: start; }   /* passos à esquerda, página à direita */
+.shell > .as-page { max-width: none; margin: 0; padding-left: 0; padding-right: 0; min-width: 0; }
+.stepper { position: sticky; top: 16px; margin: 0; padding: var(--space-4) 0 0; }
 /* Passos: Stepper do design system (as-stepper); aqui só o subtítulo de cada passo e o cartão da coluna */
 .stepper .as-stepper { padding: 4px 4px 0; }
 .stepper .as-stepper__step { padding-bottom: var(--space-4); }
@@ -1129,8 +1131,8 @@ footer .beta-note { background: var(--purple-tint); border-top: 1px solid var(--
 .stepper .as-stepper__btn { width: 100%; }
 .stepper .as-stepper__btn:disabled { cursor: not-allowed; opacity: .6; }
 .stepper .as-stepper__label small { display: block; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--muted-foreground); }
-.rail-h { font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin: 0 4px 8px; }
-.rail-foot { margin: 12px 4px 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--text-muted); display: flex; gap: 6px; }
+.rail-h { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--text-muted); text-transform: uppercase; margin: 6px 4px 14px; font-variant-numeric: tabular-nums; }
+.rail-foot { margin: 16px 4px 0; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 12px; line-height: 16px; color: var(--text-muted); display: flex; gap: 6px; }
 .step-k { display: block; font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 2px; }
 
 .spec { width: 100%; border-collapse: collapse; font-size: 14px; margin: 4px 0 14px; }
@@ -1170,6 +1172,7 @@ footer .beta-note { background: var(--purple-tint); border-top: 1px solid var(--
 /* passo 1 cabe num ecrã: Começar e a nota de proteção de dados lado a lado, espaços mais curtos */
 
 @media (max-width: 640px) { .shell { padding-left: 16px; padding-right: 16px; } }
+@media (max-width: 900px) { .shell { gap: 0; } .stepper { padding: var(--space-3) 0 0; } }
 @media (max-width: 900px) {
   .shell { grid-template-columns: minmax(0, 1fr); }
   .stepper { position: static; padding: 8px; }
@@ -1587,7 +1590,7 @@ const Front = {
   STEPS: [
     { pt: 'Carregue as inscrições do Fenix', en: 'Upload the Fenix enrolments', target: '[data-t="enrol"]' },
     { pt: 'Obtenha o horário do Bullet', en: 'Get the timetable from Bullet', target: '[data-t="tt"] .md-btn' },
-    { pt: 'Siga para O que precisa', en: 'Go on to What you need', target: '.md-next' },
+    { pt: 'Siga para Diga o que precisa', en: 'Go on to Say what you need', target: '.md-next' },
     { pt: 'Escolha a disciplina e os turnos', en: 'Choose the course and shifts', target: '.md-sel', duration: 3200 },
     { pt: 'Procure os horários livres', en: 'Find the free times', target: '.md-go' },
     { pt: 'Clique num horário livre para ver as salas', en: 'Click a free slot to see its rooms', target: '.md-cell.pick', duration: 3600 },
@@ -1597,11 +1600,11 @@ const Front = {
     const up = '<svg class="as-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>';
     if (done < 3) {
       const box = (k, on, title, idle, msg) => `<div class="md-file${on ? ' is-on' : ''}" data-t="${k}">${on ? ok : up}<b>${title}</b>${on ? `<span class="ok">${msg}</span>` : idle}</div>`;
-      return `<div class="md-page"><p class="md-h">${L('Os seus ficheiros', 'Your files')}</p><div class="md-files">` +
+      return `<div class="md-page"><p class="md-h">${L('Adicione os ficheiros', 'Add your files')}</p><div class="md-files">` +
         box('enrol', done >= 1, L('Inscrições Fenix', 'Fenix enrolments'), `<span class="md-mut">${L('Clique ou arraste o relatório', 'Click or drop the report')}</span>`, L('412 alunos · T1, T2, S1', '412 students · T1, T2, S1')) +
         box('tt', done >= 2, L('Horário Bullet', 'Bullet timetable'), `<span class="md-btn">${L('Obter horário do Bullet', 'Get timetable from Bullet')}</span>`, L('3 210 aulas · 1.º semestre', '3,210 classes · Semester 1')) +
         box('rooms', true, L('Lotação das salas', 'Room capacity'), '', L('25 salas · incluída', '25 rooms · built in')) +
-        `</div>${done >= 2 ? `<div class="md-bar"><span class="md-ghost">${L('Limpar dados', 'Clear data')}</span><span class="md-ok">${L('Tudo pronto.', 'All set.')}</span><span class="md-next">${L('Seguinte: O que precisa', 'Next: What you need')} →</span></div>` : ''}</div>`;
+        `</div>${done >= 2 ? `<div class="md-bar"><span class="md-ghost">${L('Limpar dados', 'Clear data')}</span><span class="md-ok">${L('Tudo pronto.', 'All set.')}</span><span class="md-next">${L('Seguinte: Diga o que precisa', 'Next: Say what you need')} →</span></div>` : ''}</div>`;
     }
     if (done < 5) {
       const chosen = done >= 4;
