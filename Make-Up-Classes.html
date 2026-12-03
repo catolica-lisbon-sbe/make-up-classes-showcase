@@ -674,6 +674,9 @@ body:has(.as-front:not([hidden])) .as-tool__title-row { border-bottom: 0; paddin
 .as-cta--sm .as-cta__arrow { width: 24px; height: 24px; }
 .as-cta[aria-disabled="true"], .as-cta.is-off, .as-cta[aria-disabled="true"]:hover, .as-cta.is-off:hover { background: var(--muted); color: var(--muted-foreground); box-shadow: none; transform: none; cursor: not-allowed; } /* inactive until what it needs is filled in */
 .as-cta[aria-disabled="true"] .as-cta__arrow, .as-cta.is-off .as-cta__arrow { background: transparent; transform: none; }
+.as-cta--locked, .as-cta--locked:hover { background: var(--primary); cursor: not-allowed; } /* locked: a public page of a staff tool; same look, a lock instead of the arrow */
+.as-cta--locked:active, .as-cta--locked:hover .as-cta__arrow { transform: none; }
+.as-front__end .as-cta--locked, .as-front__end .as-cta--locked:hover { background: var(--brand-white); }
 
 /* Hero entrance: rises in once when it scrolls into view */
 .as-front--armed .as-front__intro > *, .as-front--armed .as-front__demo { opacity: 0; }
@@ -1298,11 +1301,6 @@ footer .beta-note { background: var(--purple-tint); border-top: 1px solid var(--
 }
 
 </style>
-<style>.showcase-lock { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; font-size: 14px; color: var(--muted-foreground); }
-.showcase-go { display: flex; flex-direction: column; align-items: flex-start; }
-.showcase-cta { cursor: not-allowed; }
-.as-front__end .showcase-lock { color: var(--header-foreground); opacity: .85; }
-@media (max-width: 520px) { .showcase-go { width: 100%; } }</style>
 </head>
 <body>
 
@@ -1339,7 +1337,7 @@ footer .beta-note { background: var(--purple-tint); border-top: 1px solid var(--
       <p class="as-front__kicker" data-en="About this tool">Sobre esta ferramenta</p>
       <h2 class="as-front__lead" id="front-lead" data-en="A free slot for every make-up class.">Um horário livre para cada aula de reposição.</h2>
       <p class="as-front__sub" data-en="Finds when the students of a course or shift have no other classes and a room with enough seats is free.">Encontra quando os alunos de uma disciplina ou turno não têm outras aulas e há uma sala livre com lugares suficientes.</p>
-      <div class="as-front__go"><span class="as-cta showcase-cta" data-en-title="Restricted to staff" title="Só para a equipa"><span data-en="Find a free slot">Encontrar um horário</span><span class="as-cta__arrow" aria-hidden="true"><svg class="as-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span><p class="showcase-lock"><svg class="as-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-en="Restricted to staff">Só para a equipa</span></p></div>
+      <div class="as-front__go"><span class="as-cta as-cta--locked" data-en-title="Restricted to staff" title="Só para a equipa"><span data-en="Find a free slot">Encontrar um horário</span><span class="as-cta__arrow" role="img" data-en-aria="Restricted to staff" aria-label="Só para a equipa"><svg class="as-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></span></div>
     </div>
     <div class="as-front__demo">
       <div class="as-demo" id="front-demo">
@@ -1413,7 +1411,7 @@ footer .beta-note { background: var(--purple-tint); border-top: 1px solid var(--
 
   <section class="as-front__end" id="front-end" aria-label="Start">
     <h2 class="as-front__end-t" data-en="Ready when you are.">Quando quiser.</h2>
-    <div class="showcase-go"><span class="as-cta showcase-cta" data-en-title="Restricted to staff" title="Só para a equipa"><span data-en="Find a free slot">Encontrar um horário</span><span class="as-cta__arrow" aria-hidden="true"><svg class="as-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span><p class="showcase-lock"><svg class="as-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-en="Restricted to staff">Só para a equipa</span></p></div>
+    <span class="as-cta as-cta--locked" data-en-title="Restricted to staff" title="Só para a equipa"><span data-en="Find a free slot">Encontrar um horário</span><span class="as-cta__arrow" role="img" data-en-aria="Restricted to staff" aria-label="Só para a equipa"><svg class="as-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></span>
   </section>
 
 </div>
