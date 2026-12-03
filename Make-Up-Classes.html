@@ -777,9 +777,15 @@ body:has(.as-front:not([hidden])) .as-tool__title-row { border-bottom: 0; paddin
 /* DemoPlayer: a looping demo on sample data, in a small app frame with a header bar, a pointer, a caption and step dots */
 .as-demo__tools { display: flex; align-items: center; margin-bottom: 10px; }
 .as-demo__label { color: var(--muted-foreground); }
-.as-demo__play { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--background); font: inherit; font-size: 13px; color: var(--foreground); cursor: pointer; }
-.as-demo__play:focus-visible, .as-demo__dots button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.as-demo__dots button:focus-visible, .as-demo__toggle:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.as-demo__frame { position: relative; } /* the screen, with the play / pause control over it */
 .as-demo__screen { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--background); box-shadow: var(--shadow-popover); }
+.as-demo__toggle { position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: var(--radius-lg); background: transparent; color: var(--primary-foreground); cursor: pointer; transition: background var(--motion-fast, 150ms) ease; } /* covers the screen: a click anywhere plays or pauses */
+.as-demo__toggle-i { position: absolute; right: 14px; bottom: 14px; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--primary); box-shadow: var(--shadow-popover); opacity: .9; transition: transform var(--motion-pop, 200ms) var(--ease-spring, ease), opacity 150ms ease; }
+.as-demo__toggle-svg { fill: currentColor; stroke: none; }
+.as-demo__toggle:hover .as-demo__toggle-i { opacity: 1; transform: scale(1.06); }
+.as-demo.is-paused .as-demo__toggle { background: color-mix(in srgb, var(--background) 40%, transparent); } .as-demo.is-paused .as-demo__toggle-i { right: auto; bottom: auto; width: 64px; height: 64px; opacity: 1; } /* paused: dimmed screen, big play in the middle */
+.as-demo.is-paused .as-demo__toggle-svg { margin-left: 3px; }
 .as-demo__bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--header); color: var(--header-foreground); font-size: 12px; font-weight: 700; }
 .as-demo__bar i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .4; }
 .as-demo__body { padding: 14px; }
@@ -791,14 +797,20 @@ body:has(.as-front:not([hidden])) .as-tool__title-row { border-bottom: 0; paddin
 @keyframes as-demo-tap { from { opacity: 1; transform: scale(.3); } to { opacity: 0; transform: scale(1.4); } }
 .as-demo__caption { display: flex; align-items: center; gap: 10px; margin: 12px 0 0; min-height: 22px; font-size: 14px; line-height: 20px; color: var(--foreground); }
 .as-demo__n { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: var(--primary-foreground); font-size: 12px; font-weight: 700; }
-.as-demo__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; } /* under the demo: step dots left, Pause / Play right */
+.as-demo__foot { margin-top: 12px; } /* under the demo: one progress bar per tool step, its demo steps as segments */
+.as-demo__cap { display: flex; flex-direction: column; gap: 2px; min-width: 0; } .as-demo__cap-d { font-size: 13px; line-height: 18px; color: var(--muted-foreground); }
+.as-demo--stages .as-demo__caption { align-items: flex-start; } .as-demo--stages .as-demo__n { margin-top: 0; }
+.as-demo__stages { display: flex; gap: 10px; } .as-demo__stage { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.as-demo__stage .as-demo__dots { gap: 3px; } .as-demo__stage .as-demo__dots button { flex: 1 1 0; width: auto; }
+.as-demo__stage-t { font-size: 12px; line-height: 16px; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .as-demo__stage.is-current .as-demo__stage-t { color: var(--foreground); font-weight: 600; }
+@media (max-width: 640px) { .as-demo__stage:not(.is-current) .as-demo__stage-l { display: none; } .as-demo__stage.is-current { flex-grow: 2; } } /* phone: only the current step keeps its name */
 .as-demo__dots { display: flex; gap: 6px; }
 .as-demo__dots button { position: relative; overflow: hidden; width: 28px; height: 4px; padding: 0; border: 0; border-radius: 2px; background: var(--border); cursor: pointer; }
 .as-demo__dots button.is-done { background: var(--primary); }
 .as-demo__dots button.is-on::after { content: ""; position: absolute; inset: 0; background: var(--primary); transform-origin: left; animation: as-demo-fill var(--dur, 3000ms) linear forwards; }
 .as-demo.is-paused .as-demo__dots button.is-on::after { animation: none; transform: none; }
 @keyframes as-demo-fill { from { transform: scaleX(0); } }
-@media (prefers-reduced-motion: reduce) { .as-demo__dots button.is-on::after { animation: none; } .as-demo__pointer { display: none; } }
+@media (prefers-reduced-motion: reduce) { .as-demo__dots button.is-on::after { animation: none; } .as-demo__pointer { display: none; } .as-demo__toggle, .as-demo__toggle-i { transition: none; } }
 
 
 /* ======================================================================
@@ -1370,18 +1382,20 @@ footer .beta-note { background: var(--purple-tint); border-top: 1px solid var(--
       <div class="as-front__go"><span class="as-cta as-cta--locked" data-en-title="Restricted to staff" title="Só para a equipa"><span data-en="Find a free slot">Encontrar um horário</span><span class="as-cta__arrow" role="img" data-en-aria="Restricted to staff" aria-label="Só para a equipa"><svg class="as-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></span></div>
     </div>
     <div class="as-front__demo">
-      <div class="as-demo" id="front-demo">
+      <div class="as-demo as-demo--stages" id="front-demo">
         <div class="as-demo__tools"><span class="as-demo__label" data-en="Live demo">Demonstração</span></div>
-        <div class="as-demo__screen" aria-hidden="true">
-          <div class="as-demo__bar"><i></i><i></i><i></i><span>Make-up Classes</span></div>
-          <div class="as-demo__body"></div>
-          <span class="as-demo__pointer"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 2l15 9.5-6.6 1.4 3.7 7.3-2.7 1.3-3.6-7.3L5 19z" fill="currentColor" stroke="var(--background)" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+        <!-- DemoPlayer com passos: a legenda e o progresso seguem os passos da ferramenta (Adicione os ficheiros, Diga o que
+             precisa, Veja os resultados). Pausar / continuar no próprio ecrã: um clique em qualquer sítio. -->
+        <div class="as-demo__frame">
+          <div class="as-demo__screen" aria-hidden="true">
+            <div class="as-demo__bar"><i></i><i></i><i></i><span>Make-up Classes</span></div>
+            <div class="as-demo__body"></div>
+            <span class="as-demo__pointer"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 2l15 9.5-6.6 1.4 3.7 7.3-2.7 1.3-3.6-7.3L5 19z" fill="currentColor" stroke="var(--background)" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+          </div>
+          <button type="button" class="as-demo__toggle" aria-pressed="false"><span class="as-demo__toggle-i"><svg class="as-icon as-demo__toggle-svg i-pause" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg><svg class="as-icon as-demo__toggle-svg i-play" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M6 3 20 12 6 21Z"/></svg></span></button>
         </div>
-        <p class="as-demo__caption" aria-live="polite"><span class="as-demo__n">1</span><span id="demo-cap"></span></p>
-        <div class="as-demo__foot">
-          <div class="as-demo__dots"></div>
-          <button type="button" class="as-demo__play" aria-pressed="false"><svg class="as-icon i-pause" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg><svg class="as-icon i-play" style="display:none" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>Pause</span></button>
-        </div>
+        <p class="as-demo__caption" aria-live="polite"><span class="as-demo__n">1</span><span class="as-demo__cap"><span class="as-demo__cap-t" id="demo-stage"></span><small class="as-demo__cap-d" id="demo-cap"></small></span></p>
+        <div class="as-demo__foot"><div class="as-demo__stages"></div></div>
       </div>
     </div>
   </section>
@@ -1604,13 +1618,15 @@ const Front = {
   },
   seen: { cta: true, end: false },
   /* Demonstração: a ferramenta com dados de exemplo (nunca alunos reais), desenhada como a página verdadeira. */
+  // A demonstração segue os passos da ferramenta (a lista de passos à esquerda): os mesmos números e as mesmas palavras.
+  STAGES: [['Adicione os ficheiros', 'Add your files'], ['Diga o que precisa', 'Say what you need'], ['Veja os resultados', 'Check the results']],
   STEPS: [
-    { pt: 'Carregue as inscrições do Fenix', en: 'Upload the Fenix enrolments', target: '[data-t="enrol"]' },
-    { pt: 'Obtenha o horário do Bullet', en: 'Get the timetable from Bullet', target: '[data-t="tt"] .md-btn' },
-    { pt: 'Siga para Diga o que precisa', en: 'Go on to Say what you need', target: '.md-next' },
-    { pt: 'Escolha a disciplina e os turnos', en: 'Choose the course and shifts', target: '.md-sel', duration: 3200 },
-    { pt: 'Procure os horários livres', en: 'Find the free times', target: '.md-go' },
-    { pt: 'Clique num horário livre para ver as salas', en: 'Click a free slot to see its rooms', target: '.md-cell.pick', duration: 3600 },
+    { stage: 0, pt: 'Carregue as inscrições do Fenix', en: 'Upload the Fenix enrolments', target: '[data-t="enrol"]' },
+    { stage: 0, pt: 'Obtenha o horário do Bullet', en: 'Get the timetable from Bullet', target: '[data-t="tt"] .md-btn' },
+    { stage: 0, pt: 'Siga para Diga o que precisa', en: 'Go on to Say what you need', target: '.md-next' },
+    { stage: 1, pt: 'Escolha a disciplina e os turnos', en: 'Choose the course and shifts', target: '.md-sel', duration: 3200 },
+    { stage: 1, pt: 'Procure os horários livres', en: 'Find the free times', target: '.md-go' },
+    { stage: 2, pt: 'Clique num horário livre para ver as salas', en: 'Click a free slot to see its rooms', target: '.md-cell.pick', duration: 3600 },
   ],
   screen(done) {
     const ok = '<svg class="as-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
@@ -1655,18 +1671,31 @@ const Front = {
   demo(reduce) {
     const demo = U.$('front-demo'); if (!demo) return;
     const STEPS = Front.STEPS, sc = demo.querySelector('.as-demo__screen'), bodyEl = demo.querySelector('.as-demo__body'), ptr = demo.querySelector('.as-demo__pointer');
-    const cap = U.$('demo-cap'), capN = demo.querySelector('.as-demo__n'), dots = demo.querySelector('.as-demo__dots'), play = demo.querySelector('.as-demo__play');
+    const cap = U.$('demo-cap'), capT = U.$('demo-stage'), capN = demo.querySelector('.as-demo__n'), play = demo.querySelector('.as-demo__toggle');
+    const STAGES = Front.STAGES, stagesEl = demo.querySelector('.as-demo__stages');
     let cur = 0, paused = reduce, visible = false, started = false, t1 = 0, t2 = 0, shown = 0;
-    const caption = i => { capN.textContent = i + 1; cap.textContent = L(STEPS[i].pt, STEPS[i].en); };
+    // Uma barra de progresso por passo da ferramenta, com as ações da demonstração em segmentos e "1 · Adicione os ficheiros" por baixo.
+    const stageEls = STAGES.map((t, k) => {
+      const el = document.createElement('div'); el.className = 'as-demo__stage';
+      el.innerHTML = `<div class="as-demo__dots"></div><span class="as-demo__stage-t">${k + 1}<span class="as-demo__stage-l"></span></span>`;
+      stagesEl.appendChild(el); return el;
+    });
+    const dots = { children: [] };
     STEPS.forEach((st, i) => {
       const b = document.createElement('button'); b.type = 'button';
-      b.addEventListener('click', () => { setPaused(true); go(i); }); dots.appendChild(b);
+      b.addEventListener('click', () => { setPaused(true); go(i); });
+      stageEls[st.stage].querySelector('.as-demo__dots').appendChild(b); dots.children.push(b);
     });
+    const caption = i => {
+      const k = STEPS[i].stage; capN.textContent = k + 1; capT.textContent = L(...STAGES[k]); cap.textContent = L(STEPS[i].pt, STEPS[i].en);
+      stageEls.forEach((el, j) => el.classList.toggle('is-current', j === k));
+    };
+    const playLabel = () => { const t = paused ? L('Continuar a demonstração', 'Play demo') : L('Pausar a demonstração', 'Pause demo'); play.setAttribute('aria-label', t); play.title = t; };
     const draw = d => { shown = d; bodyEl.innerHTML = Front.screen(d); };
     function go(i) {
       cur = i; started = true; demo.classList.add('is-started'); clearTimeout(t1); clearTimeout(t2);
       caption(i);
-      [...dots.children].forEach((b, j) => {
+      dots.children.forEach((b, j) => {
         b.className = j < i ? 'is-done' : ''; b.style.setProperty('--dur', (STEPS[j].duration || 3000) + 'ms');
         b.removeAttribute('aria-current'); if (j === i) { void b.offsetWidth; b.className = 'is-on'; b.setAttribute('aria-current', 'step'); }
       });
@@ -1681,22 +1710,22 @@ const Front = {
     }
     function setPaused(p) {
       paused = p; demo.classList.toggle('is-paused', p); play.setAttribute('aria-pressed', String(p));
-      play.querySelector('span').textContent = p ? L('Continuar', 'Play') : L('Pausa', 'Pause');
+      playLabel();
       play.querySelector('.i-pause').style.display = p ? 'none' : ''; play.querySelector('.i-play').style.display = p ? '' : 'none';
       clearTimeout(t2); if (!p && visible) t2 = setTimeout(() => go((cur + 1) % STEPS.length), 1200);
     }
     play.addEventListener('click', () => setPaused(!paused));
     // Ao mudar de idioma: legenda, botões e ecrã no novo idioma
     Front.relabel = () => {
-      caption(cur); bodyEl.innerHTML = Front.screen(shown);
-      play.querySelector('span').textContent = paused ? L('Continuar', 'Play') : L('Pausa', 'Pause');
-      [...dots.children].forEach((b, i) => b.setAttribute('aria-label', L('Passo ', 'Step ') + (i + 1) + ': ' + L(STEPS[i].pt, STEPS[i].en)));
+      caption(cur); bodyEl.innerHTML = Front.screen(shown); playLabel();
+      stageEls.forEach((el, k) => { el.querySelector('.as-demo__stage-l').textContent = ' · ' + L(...STAGES[k]); });
+      dots.children.forEach((b, i) => b.setAttribute('aria-label', L(...STAGES[STEPS[i].stage]) + ': ' + L(STEPS[i].pt, STEPS[i].en)));
     };
     Front.restart = () => {   // de volta à página de entrada: a demonstração recomeça no passo 1
       clearTimeout(t1); clearTimeout(t2); cur = 0;
       if (reduce) { go(STEPS.length - 1); return; }
       started = false; demo.classList.remove('is-started'); setPaused(false);
-      caption(0); [...dots.children].forEach(b => { b.className = ''; b.removeAttribute('aria-current'); });
+      caption(0); dots.children.forEach(b => { b.className = ''; b.removeAttribute('aria-current'); });
       draw(0);
     };
     Front.relabel();
