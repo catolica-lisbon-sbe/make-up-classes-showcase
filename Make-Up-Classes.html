@@ -743,8 +743,13 @@ body:has(.as-front:not([hidden])) .as-tool__title-row { border-bottom: 0; paddin
   .as-cta, .as-cta__arrow, .as-front__dock { transition: none; }
 }
 
-/* ToolFront GDPR notes: the same tiles as the workflow (title, mono tag, one line), three across, one column on phones */
-.as-gdpr { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 20px; }
+/* ToolFront GDPR notes: a plain list, no headline. One row per point: a primary square, the title with its mono tag, one line under it; hairlines between rows */
+.as-gdpr { display: block; max-width: 880px; margin-top: 8px; border-top: 1px solid var(--border); }
+.as-gdpr .as-wf__node { padding: 14px 0 14px 26px; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: none; }
+.as-gdpr .as-wf__node::before { content: ""; position: absolute; left: 4px; top: 21px; width: 8px; height: 8px; background: var(--primary); }
+.as-gdpr .as-wf__top { justify-content: flex-start; gap: 10px; }
+.as-gdpr .as-wf__node b { font-size: 15px; line-height: 22px; }
+.as-gdpr .as-wf__node p { margin-top: 2px; font-size: 14px; line-height: 20px; }
 
 /* DemoPlayer: a looping demo on sample data, in a small app frame with a header bar, a pointer, a caption and step dots */
 .as-demo__tools { display: flex; align-items: center; margin-bottom: 10px; }
@@ -1367,7 +1372,7 @@ footer .beta-note { background: var(--purple-tint); border-top: 1px solid var(--
         <div class="as-wf__col">
           <p class="as-wf__h" data-en="Input">Entrada</p>
           <ul class="as-wf__list">
-            <li class="as-wf__node"><div class="as-wf__top"><b data-en="Enrolments · Fenix">Inscrições · Fenix</b><span class="as-wf__fmt" data-en=".xlsx">.xlsx</span></div><p data-en="The shift enrolments report; student numbers become codes.">O relatório de inscrições em turnos; os números de aluno passam a códigos.</p></li>
+            <li class="as-wf__node"><div class="as-wf__top"><b data-en="Enrolments · Fenix">Inscrições · Fenix</b><span class="as-wf__fmt" data-en=".xlsx">.xlsx</span></div><p data-en="The shift enrolments report; personal data becomes codes.">O relatório de inscrições em turnos; os dados pessoais passam a códigos.</p></li>
             <li class="as-wf__node"><div class="as-wf__top"><b data-en="Timetable · Bullet">Horário · Bullet</b><span class="as-wf__fmt" data-en="API · .csv">API · .csv</span></div><p data-en="One click on Get timetable from Bullet, or a CSV export.">Um clique em Obter horário do Bullet, ou um CSV exportado.</p></li>
             <li class="as-wf__node"><div class="as-wf__top"><b data-en="Room capacity">Lotação das salas</b><span class="as-wf__fmt" data-en="built in">incluída</span></div><p data-en="Seats per room; a newer list can be loaded.">Lugares por sala; pode carregar uma lista mais recente.</p></li>
             <li class="as-wf__node"><div class="as-wf__top"><b data-en="What you need · you">O que precisa · você</b><span class="as-wf__fmt" data-en="form">formulário</span></div><p data-en="Course, shifts, the period or a time to check, and the rules.">Disciplina, turnos, o período ou o horário a verificar, e as regras.</p></li>
@@ -1399,11 +1404,10 @@ footer .beta-note { background: var(--purple-tint); border-top: 1px solid var(--
       </div>
     </div>
     <div class="as-front__panel" role="tabpanel" id="front-gdpr" aria-labelledby="front-tab-gdpr" hidden>
-      <h3 class="as-front__h" data-en="No student is named anywhere.">Nenhum aluno aparece pelo nome.</h3>
       <ul class="as-wf__list as-gdpr">
-        <li class="as-wf__node"><div class="as-wf__top"><b data-en="Student numbers coded">Números de aluno em código</b><span class="as-wf__fmt" data-en="coded">codificado</span></div><p data-en="Replaced with internal codes on load; the originals are removed from memory.">Trocados por códigos internos ao carregar; os originais saem da memória.</p></li>
+        <li class="as-wf__node"><div class="as-wf__top"><b data-en="Personal data coded">Dados pessoais em código</b><span class="as-wf__fmt" data-en="coded">codificado</span></div><p data-en="Replaced with internal codes on load; the originals are removed from memory.">Trocados por códigos internos ao carregar; os originais saem da memória.</p></li>
         <li class="as-wf__node"><div class="as-wf__top"><b data-en="Stays on this computer">Fica neste computador</b><span class="as-wf__fmt" data-en="local only">só local</span></div><p data-en="Files are read in the browser; nothing is sent or saved. The Bullet link only reads the timetable.">Os ficheiros são lidos no navegador; nada é enviado nem guardado. A ligação ao Bullet só lê o horário.</p></li>
-        <li class="as-wf__node"><div class="as-wf__top"><b data-en="Totals only">Só totais</b><span class="as-wf__fmt" data-en="totals">totais</span></div><p data-en="Results show counts per course and shift; professors appear only as codes.">Os resultados mostram contagens por disciplina e turno; os docentes só aparecem em código.</p></li>
+        <li class="as-wf__node"><div class="as-wf__top"><b data-en="Totals only">Só totais</b><span class="as-wf__fmt" data-en="totals">totais</span></div><p data-en="Results show counts per course and shift, with no personal data.">Os resultados mostram contagens por disciplina e turno, sem dados pessoais.</p></li>
         <li class="as-wf__node"><div class="as-wf__top"><b data-en="Clear at any time">Apagar a qualquer momento</b><span class="as-wf__fmt" data-en="1 click">1 clique</span></div><p data-en="Clear data deletes everything; coming back to this page clears the loaded data too.">Limpar dados apaga tudo; voltar a esta página também apaga os dados carregados.</p></li>
       </ul>
     </div>
