@@ -606,6 +606,8 @@ body { margin: 0; font-family: var(--font-sans, "Barlow", "Segoe UI", system-ui,
 .as-credit__brand { display: inline-flex; align-items: center; gap: 6px; color: var(--foreground); text-decoration: none; }
 .as-credit__name { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }   /* AUTOMATION STUDIO, in caps in every tool, a step smaller than the line (caps look bigger) */
 a.as-credit__brand:hover .as-credit__name { text-decoration: underline; text-underline-offset: 3px; }
+.as-credit__mail { color: inherit; text-decoration: none; }   /* the Studio's contact address, quiet like the rest of the line */
+.as-credit__mail:hover { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
 
 /* FeatureGrid (from the portfolio part of bundle.css) */
 .as-features { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
@@ -1545,7 +1547,7 @@ body:has(#front[hidden]) .as-credit .as-trc-track { display: none; }
     var t = document.currentScript.previousElementSibling;
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { trcFall(t); }); else trcFall(t);
   })();</script>
-  <p class="as-credit__line"><span>Brought to you by</span> <span class="as-credit__brand"><svg class="as-prompt" id="credit-mark" width="17" height="14" viewBox="0 0 132 107.3" aria-hidden="true"><g class="as-prompt__arrow"><path fill="currentColor" transform="scale(0.5)" d="M26.8 0L0 26.8L80.6 107.3L0 187.9L26.8 214.6L134.1 107.3Z"/></g><rect class="as-prompt__cursor" fill="currentColor" x="77" y="88.3" width="55" height="19"/></svg><span class="as-credit__name">Automation Studio</span></span> <span class="as-credit__year">&copy; Católica Lisbon School of Business and Economics 2026</span></p>
+  <p class="as-credit__line"><span>Brought to you by</span> <span class="as-credit__brand"><svg class="as-prompt" id="credit-mark" width="17" height="14" viewBox="0 0 132 107.3" aria-hidden="true"><g class="as-prompt__arrow"><path fill="currentColor" transform="scale(0.5)" d="M26.8 0L0 26.8L80.6 107.3L0 187.9L26.8 214.6L134.1 107.3Z"/></g><rect class="as-prompt__cursor" fill="currentColor" x="77" y="88.3" width="55" height="19"/></svg><span class="as-credit__name">Automation Studio</span></span> <a class="as-credit__mail" href="mailto:automation.studio.clsbe@ucp.pt">automation.studio.clsbe@ucp.pt</a> <span class="as-credit__year">&copy; Católica Lisbon School of Business and Economics 2026</span></p>
 </footer>
 
 <script>
