@@ -555,6 +555,7 @@ body { margin: 0; font-family: var(--font-sans, "Barlow", "Segoe UI", system-ui,
 .as-prompt__cursor { animation: as-rise var(--motion-enter) var(--ease-spring) 220ms backwards, as-blink 1s steps(1, end) 1000ms 3; }
 .as-prompt:hover .as-prompt__arrow { transform: translateX(4px); }
 .as-prompt--still .as-prompt__arrow, .as-prompt--still .as-prompt__cursor { animation: none; }
+.as-credit .as-prompt:hover .as-prompt__arrow { transform: none; }   /* the footer has no motion (owner, 06/12/2026) */
 @keyframes as-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .as-prompt__arrow, .as-prompt__cursor { animation: none; transition: none; } .as-prompt:hover .as-prompt__arrow { transform: none; } }
 
@@ -1551,7 +1552,7 @@ body:has(#front[hidden]) .as-credit .as-trc-track { display: none; }
     var t = document.currentScript.previousElementSibling;
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { trcFall(t); }); else trcFall(t);
   })();</script>
-  <p class="as-credit__line"><span>Brought to you by</span> <span class="as-credit__brand"><svg class="as-prompt as-prompt--tile" id="credit-mark" width="16" height="16" viewBox="0 0 162 162" aria-hidden="true"><rect class="as-prompt__ground" width="162" height="162"/><g class="as-prompt__arrow"><path fill="currentColor" transform="translate(33.3,42.2) scale(0.3616)" d="M26.8 0L0 26.8L80.6 107.3L0 187.9L26.8 214.6L134.1 107.3Z"/></g><rect class="as-prompt__cursor" fill="currentColor" x="89" y="106" width="39.8" height="13.7"/></svg><span class="as-credit__name">Automation Studio</span></span> <a class="as-credit__mail" href="mailto:automation.studio.clsbe@ucp.pt"><svg class="as-credit__mail-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>automation.studio.clsbe@ucp.pt</a> <span class="as-credit__year">&copy; Católica Lisbon School of Business and Economics 2026</span></p>
+  <p class="as-credit__line"><span>Brought to you by</span> <span class="as-credit__brand"><svg class="as-prompt as-prompt--tile as-prompt--still" id="credit-mark" width="16" height="16" viewBox="0 0 162 162" aria-hidden="true"><rect class="as-prompt__ground" width="162" height="162"/><g class="as-prompt__arrow"><path fill="currentColor" transform="translate(33.3,42.2) scale(0.3616)" d="M26.8 0L0 26.8L80.6 107.3L0 187.9L26.8 214.6L134.1 107.3Z"/></g><rect class="as-prompt__cursor" fill="currentColor" x="89" y="106" width="39.8" height="13.7"/></svg><span class="as-credit__name">Automation Studio</span></span> <a class="as-credit__mail" href="mailto:automation.studio.clsbe@ucp.pt"><svg class="as-credit__mail-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>automation.studio.clsbe@ucp.pt</a> <span class="as-credit__year"><b class="as-credit__holder">&copy; Católica Lisbon School of Business and Economics</b> 2026</span></p>
 </footer>
 
 <script>
@@ -1612,41 +1613,6 @@ document.addEventListener('keydown', e => {
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (el && el.isContentEditable)) return;
   toggleTheme();
 });
-
-/* StudioCredit: quando o crédito aparece no ecrã, o ">_" sobe de novo e "Automation Studio" aparece letra a letra
-   (700 ms), uma vez; passar o rato pelo nome repete. Com movimento reduzido, a linha aparece simplesmente. */
-function initCredit() {
-  const credit = document.querySelector('.as-credit'), name = credit && credit.querySelector('.as-credit__name');
-  let mark = document.getElementById('credit-mark');
-  if (!credit || !mark || !name) return;
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const TEXT = name.textContent, DUR = 700, GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ>_/#*';
-  let raf = 0;
-  name.setAttribute('aria-label', TEXT);
-  const frame = k => [...TEXT].map((c, i) => (c === ' ' || i < k * TEXT.length) ? c : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]).join('');
-  function scramble() {
-    if (reduce) return;
-    cancelAnimationFrame(raf);
-    let start = 0, last = 0;
-    const tick = now => {
-      if (!start) start = now;
-      const k = Math.min(1, (now - start) / DUR);
-      if (now - last > 40 || k === 1) { name.textContent = k === 1 ? TEXT : frame(k); last = now; }
-      if (k < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-  }
-  name.addEventListener('mouseenter', scramble);
-  if (reduce || !('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver(entries => {
-    if (!entries[0].isIntersecting) return;
-    io.disconnect();
-    const fresh = mark.cloneNode(true);   // um nó novo recomeça a animação CSS
-    mark.parentNode.replaceChild(fresh, mark); mark = fresh;
-    scramble();
-  }, { threshold: 0.6 });
-  io.observe(credit);
-}
 
 /* Breadcrumb: "Automation Studio" aparece letra a letra ao abrir a página (1200 ms, mais devagar do que no crédito,
    para se ler bem) e de novo ao passar o rato. Com movimento reduzido, fica simplesmente escrito. */
