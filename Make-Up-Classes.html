@@ -606,13 +606,14 @@ body { margin: 0; font-family: var(--font-sans, "Barlow", "Segoe UI", system-ui,
 
 /* StudioCredit: "Brought to you by >_ Automation Studio", one quiet centred line under a hairline at the foot of every tool */
 .as-credit { margin-top: 96px; /* room above the footer (owner, 05/12/2026) */ border-top: 1px solid var(--border); background: var(--background); padding: 20px 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
-.as-credit__line { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; font-size: 13px; line-height: 18px; color: var(--muted-foreground); }
-.as-credit__brand { display: inline-flex; align-items: center; gap: 6px; color: var(--foreground); text-decoration: none; }
-.as-credit__name { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }   /* AUTOMATION STUDIO, in caps in every tool, a step smaller than the line (caps look bigger) */
+.as-credit__line { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; font-size: 12px; line-height: 16px; color: var(--muted-foreground); text-align: center; }   /* one short, quiet line (option C, owner, 06/12/2026) */
+.as-credit__brand { display: inline-flex; align-items: center; gap: 5px; color: inherit; text-decoration: none; }
 a.as-credit__brand:hover .as-credit__name { text-decoration: underline; text-underline-offset: 3px; }
-.as-credit__mail { order: 1; display: inline-flex; align-items: center; gap: 4px; color: inherit; text-decoration: none; }   /* the Studio's contact address, last on the line, a grey mail icon before it */
-.as-credit__mail-icon { flex: none; color: var(--muted-foreground); }
-.as-credit__mail:hover { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
+.as-credit__holder { font-weight: 700; }   /* © Católica Lisbon SBE and the year, in bold (owner, 06/12/2026) */
+.as-credit__mail { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: -4px 0; color: inherit; border-radius: 4px; }   /* the address sits behind the icon (title and label carry it), a 24px target */
+.as-credit__mail-icon { flex: none; }
+.as-credit__mail:hover { color: var(--foreground); }
+.as-credit__mail:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 
 /* FeatureGrid (from the portfolio part of bundle.css) */
 .as-features { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
@@ -1552,7 +1553,7 @@ body:has(#front[hidden]) .as-credit .as-trc-track { display: none; }
     var t = document.currentScript.previousElementSibling;
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { trcFall(t); }); else trcFall(t);
   })();</script>
-  <p class="as-credit__line"><span>Brought to you by</span> <span class="as-credit__brand"><svg class="as-prompt as-prompt--tile as-prompt--still" id="credit-mark" width="16" height="16" viewBox="0 0 162 162" aria-hidden="true"><rect class="as-prompt__ground" width="162" height="162"/><g class="as-prompt__arrow"><path fill="currentColor" transform="translate(33.3,42.2) scale(0.3616)" d="M26.8 0L0 26.8L80.6 107.3L0 187.9L26.8 214.6L134.1 107.3Z"/></g><rect class="as-prompt__cursor" fill="currentColor" x="89" y="106" width="39.8" height="13.7"/></svg><span class="as-credit__name">Automation Studio</span></span> <a class="as-credit__mail" href="mailto:automation.studio.clsbe@ucp.pt"><svg class="as-credit__mail-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>automation.studio.clsbe@ucp.pt</a> <span class="as-credit__year"><b class="as-credit__holder">&copy; Católica Lisbon School of Business and Economics</b> 2026</span></p>
+  <p class="as-credit__line"><span class="as-credit__brand"><svg class="as-prompt as-prompt--tile as-prompt--still" width="12" height="12" viewBox="0 0 162 162" aria-hidden="true"><rect class="as-prompt__ground" width="162" height="162"/><g class="as-prompt__arrow"><path fill="currentColor" transform="translate(33.3,42.2) scale(0.3616)" d="M26.8 0L0 26.8L80.6 107.3L0 187.9L26.8 214.6L134.1 107.3Z"/></g><rect class="as-prompt__cursor" fill="currentColor" x="89" y="106" width="39.8" height="13.7"/></svg><span class="as-credit__name">Automation Studio</span></span> <span class="as-credit__sep" aria-hidden="true">·</span> <b class="as-credit__holder">&copy; Católica Lisbon SBE 2026</b> <span class="as-credit__sep" aria-hidden="true">·</span> <a class="as-credit__mail" href="mailto:automation.studio.clsbe@ucp.pt" title="automation.studio.clsbe@ucp.pt" aria-label="Email automation.studio.clsbe@ucp.pt"><svg class="as-credit__mail-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a></p>
 </footer>
 
 <script>
