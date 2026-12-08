@@ -561,7 +561,7 @@ body { margin: 0; font-family: var(--font-sans, "Barlow", "Segoe UI", system-ui,
 
 /* StudioCredit: "Brought to you by >_ Automation Studio", one quiet centred line under a hairline at the foot of every tool */
 .as-credit { border-top: 1px solid var(--border); background: var(--background); padding: 20px 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
-.as-credit__line { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; font-size: 12px; line-height: 16px; color: var(--muted-foreground); text-align: center; }   /* one short, quiet line (option C, owner, 06/12/2026) */
+.as-credit__line { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px; font-size: 12px; line-height: 16px; color: var(--muted-foreground); text-align: center; }   /* one short, quiet line (option C, owner, 06/12/2026) */
 .as-credit__brand { display: inline-flex; align-items: center; gap: 5px; color: inherit; text-decoration: none; }
 .as-credit__name { text-transform: uppercase; letter-spacing: .04em; font-size: 11px; }   /* AUTOMATION STUDIO in capitals, a step smaller than the line since capitals look bigger (owner, 06/12/2026); the text stays "Automation Studio" for screen readers */
 a.as-credit__brand:hover .as-credit__name { text-decoration: underline; text-underline-offset: 3px; }
@@ -1468,7 +1468,7 @@ footer .beta-note { background: var(--purple-tint); border-top: 1px solid var(--
 </div>
 
 <footer class="as-credit">
-  <p class="as-credit__line"><span class="as-credit__brand"><svg class="as-prompt as-prompt--tile as-prompt--still" width="12" height="12" viewBox="0 0 162 162" aria-hidden="true"><rect class="as-prompt__ground" width="162" height="162"/><g class="as-prompt__arrow"><path fill="currentColor" transform="translate(33.3,42.2) scale(0.3616)" d="M26.8 0L0 26.8L80.6 107.3L0 187.9L26.8 214.6L134.1 107.3Z"/></g><rect class="as-prompt__cursor" fill="currentColor" x="89" y="106" width="39.8" height="13.7"/></svg><span class="as-credit__name">Automation Studio</span></span> <span class="as-credit__sep" aria-hidden="true">·</span> <b class="as-credit__holder">&copy; Católica-Lisbon SBE 2026</b> <span class="as-credit__sep" aria-hidden="true">·</span> <a class="as-credit__mail" href="mailto:automation.studio.clsbe@ucp.pt" title="automation.studio.clsbe@ucp.pt" aria-label="Email automation.studio.clsbe@ucp.pt"><svg class="as-credit__mail-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a></p>
+  <p class="as-credit__line"><span class="as-credit__brand"><svg class="as-prompt as-prompt--tile as-prompt--still" width="12" height="12" viewBox="0 0 162 162" aria-hidden="true"><rect class="as-prompt__ground" width="162" height="162"/><g class="as-prompt__arrow"><path fill="currentColor" transform="translate(33.3,42.2) scale(0.3616)" d="M26.8 0L0 26.8L80.6 107.3L0 187.9L26.8 214.6L134.1 107.3Z"/></g><rect class="as-prompt__cursor" fill="currentColor" x="89" y="106" width="39.8" height="13.7"/></svg><span class="as-credit__name">Automation Studio</span></span> <b class="as-credit__holder">&copy; Católica-Lisbon SBE 2026</b> <a class="as-credit__mail" href="mailto:automation.studio.clsbe@ucp.pt" title="automation.studio.clsbe@ucp.pt" aria-label="Email automation.studio.clsbe@ucp.pt"><svg class="as-credit__mail-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a></p>
 </footer>
 
 <script>
@@ -1744,7 +1744,9 @@ document.addEventListener('DOMContentLoaded', () => {
        toggleOption is the class for the two options (e.g. 'as-lang__opt') and toggleActive the class of the chosen one (default 'is-on').
      - An empty button (e.g. class as-theme): the engine draws his icon in it (eyes open when on, eyes shut when off) and it toggles.
    He starts switched off on every visit unless defaultOn: true; switched on, he pops out of the switch, flips, lands on the box below,
-   cheers and shows the keys. Off, he is hidden and the page keeps all its keys and clicks. TracinhoPlay.setOn(true|false) and isOn() do the same from code.
+   cheers and shows the keys. Off, he is hidden and the page keeps all its keys and clicks. The button lets people choose a playful page
+   (Tracinho on) or a focused one (off); its tooltip says so. toggleTitle: function (on) { return '...'; } gives it in the page's language,
+   and TracinhoPlay.relabel() redraws it after a language switch. TracinhoPlay.setOn(true|false) and isOn() do the same from code.
    Never write a closing script tag inside this file: pasted inline, it would end the script early. */
 (function () {
   'use strict';
@@ -1847,7 +1849,7 @@ document.addEventListener('DOMContentLoaded', () => {
         b.innerHTML = on ? ICON_ON : ICON_OFF;
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
         b.setAttribute('aria-label', 'Tracinho');
-        b.title = on ? 'Turn Tracinho off' : 'Turn Tracinho on';
+        b.title = cfg.toggleTitle ? cfg.toggleTitle(on) : (on ? 'Focused mode: hide Tracinho' : 'Playful mode: bring Tracinho in');   /* the button chooses between a playful and a focused page */
       });
     }
     var sel = function (s) { return s ? document.querySelector(s) : null; };
@@ -2203,7 +2205,7 @@ document.addEventListener('DOMContentLoaded', () => {
       me.holdJump = true; setTimeout(function () { me.holdJump = false; }, 320);   /* a full arc: his jump is cut short when nothing holds it */
       feel('surprised', .7); flash(popT);
     }
-    api.setOn = setOn; api.isOn = function () { return on; };
+    api.setOn = setOn; api.isOn = function () { return on; }; api.relabel = paintToggles;   /* relabel: after a language switch, with toggleTitle */
     if (cfg.toggle) document.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest(cfg.toggle); if (!b) return;
       if (e.detail > 0) b.blur();   /* clicked with a mouse: let go of focus, or his arrow keys would light up the button's focus ring */
