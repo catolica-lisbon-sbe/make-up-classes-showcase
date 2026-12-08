@@ -2315,6 +2315,7 @@ TracinhoPlay.start({
   moon: '.as-theme[data-action="toggle-theme"]',   /* he sleeps under the theme switch */
   floor: '.as-credit',       /* the footer credit line */
   toggle: '#trc-btn',        /* the Tracinho on/off button, before the theme switch */
+  toggleTitle: function (on) { return on ? L('Esconder o Tracinho', 'Hide Tracinho') : L('Chamar o Tracinho', 'Bring Tracinho in'); },
   keys: 'always',
   ready: function () { var n = document.querySelector('.as-front__demo'); return document.querySelector('.as-credit') && n && n.offsetParent; }
 });
