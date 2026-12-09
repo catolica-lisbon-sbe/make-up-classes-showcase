@@ -1402,7 +1402,7 @@ footer .beta-note { background: var(--purple-tint); border-top: 1px solid var(--
           </div>
           <button type="button" class="as-demo__toggle" aria-pressed="false"><span class="as-demo__toggle-i"><svg class="as-icon as-demo__toggle-svg i-pause" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg><svg class="as-icon as-demo__toggle-svg i-play" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M6 3 20 12 6 21Z"/></svg></span></button>
         </div>
-        <p class="as-demo__caption" aria-live="polite"><span class="as-demo__n">1</span><span class="as-demo__cap"><span class="as-demo__cap-t" id="demo-stage"></span><small class="as-demo__cap-d" id="demo-cap"></small></span></p>
+        <p class="as-demo__caption" aria-live="polite"><span class="as-demo__n">2</span><span class="as-demo__cap"><span class="as-demo__cap-t" id="demo-stage"></span><small class="as-demo__cap-d" id="demo-cap"></small></span></p>
         <div class="as-demo__foot"><div class="as-demo__stages"></div></div>
       </div>
     </div>
@@ -1650,7 +1650,7 @@ const Front = {
     // Uma barra de progresso por passo da ferramenta, com as ações da demonstração em segmentos e "1 · Adicione os ficheiros" por baixo.
     const stageEls = STAGES.map((t, k) => {
       const el = document.createElement('div'); el.className = 'as-demo__stage';
-      el.innerHTML = `<div class="as-demo__dots"></div><span class="as-demo__stage-t">${k + 1}<span class="as-demo__stage-l"></span></span>`;
+      el.innerHTML = `<div class="as-demo__dots"></div><span class="as-demo__stage-t">${k + 2}<span class="as-demo__stage-l"></span></span>`;
       stagesEl.appendChild(el); return el;
     });
     const dots = { children: [] };
@@ -1660,7 +1660,7 @@ const Front = {
       stageEls[st.stage].querySelector('.as-demo__dots').appendChild(b); dots.children.push(b);
     });
     const caption = i => {
-      const k = STEPS[i].stage; capN.textContent = k + 1; capT.textContent = L(...STAGES[k]); cap.textContent = L(STEPS[i].pt, STEPS[i].en);
+      const k = STEPS[i].stage; capN.textContent = k + 2; capT.textContent = L(...STAGES[k]); cap.textContent = L(STEPS[i].pt, STEPS[i].en);
       stageEls.forEach((el, j) => el.classList.toggle('is-current', j === k));
     };
     const playLabel = () => { const t = paused ? L('Continuar a demonstração', 'Play demo') : L('Pausar a demonstração', 'Pause demo'); play.setAttribute('aria-label', t); play.title = t; };
