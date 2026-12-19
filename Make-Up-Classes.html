@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'self' https:; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="light dark">
-<title>Make-up Classes · Automation Studio</title>
+<title>Make-up Classes · Demo version · Automation Studio</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjIgMTYyIj48cmVjdCB3aWR0aD0iMTYyIiBoZWlnaHQ9IjE2MiIgZmlsbD0iIzAwNjFGRiIvPjxwYXRoIGZpbGw9IiNmZmYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMzLjMsNDIuMikgc2NhbGUoMC4zNjE2KSIgZD0iTTI2LjggMEwwIDI2LjhMODAuNiAxMDcuM0wwIDE4Ny45TDI2LjggMjE0LjZMMTM0LjEgMTA3LjNaIi8+PHJlY3QgZmlsbD0iI2ZmZiIgeD0iODkiIHk9IjEwNiIgd2lkdGg9IjM5LjgiIGhlaWdodD0iMTMuNyIvPjwvc3ZnPgo=" type="image/svg+xml">
 <script>
   /* Tema claro/escuro (design system Automation Studio): a escolha guardada neste navegador ("studio-theme",
@@ -1373,6 +1373,7 @@ footer .beta-note { background: var(--purple-tint); border-top: 1px solid var(--
       <h1 class="as-tool__title"><a class="as-tool__home" href="#" data-en="Make-up Classes">Aulas de Reposição</a></h1>
       <span class="as-tool__tag">v3</span>
       <span class="as-tool__tag as-tool__tag--beta">Beta</span>
+      <span class="as-tool__tag as-tool__tag--demo" data-en="Demo version">Versão de demonstração</span>
     </div>
     <!-- Breadcrumb no fundo do cabeçalho, por baixo do título (como no Room Allocation Check e no design system);
          o título já diz o nome da ferramenta. "Automation Studio" aparece letra a letra ao abrir e ao passar o rato. -->
@@ -1500,7 +1501,7 @@ function applyStaticLang(root = document) {
     el.setAttribute('aria-label', LANG === 'en' ? el.dataset.enAria : el.dataset.ptAria);
   });
   document.documentElement.lang = LANG === 'en' ? 'en' : 'pt-PT';
-  document.title = 'Make-up Classes';               // nome do separador do navegador (igual nos dois idiomas)
+  document.title = 'Make-up Classes · Demo version · Automation Studio';               // nome do separador do navegador (igual nos dois idiomas)
   document.querySelectorAll('[data-action="lang"]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)); b.classList.toggle('is-on', b.dataset.lang === LANG); });
 }
 
